@@ -1,0 +1,4 @@
+,BLEU_1,BLEU_2,BLEU_3,BLEU_4,ROUGE_L,CIDEr
+B1a (en sık normal rapor),0.2316,0.1406,0.1012,0.0777,0.3112,0.3434
+B1b (val ile seçilmiş şablon),0.5073,0.3205,0.2203,0.16,0.3825,0.3412
+"R2Gen (Chen et al., 2020)",0.47,0.304,0.219,0.165,0.371,
