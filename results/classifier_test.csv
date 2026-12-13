@@ -1,0 +1,10 @@
+bulgu,test_pozitif,AUC,duyarlılık,kesinlik,F1
+Opacity,52,0.725,0.327,0.23,0.27
+Pulmonary Atelectasis,39,0.762,0.154,0.25,0.19
+Cardiomegaly,29,0.898,0.621,0.269,0.375
+Calcified Granuloma,21,0.7,0.333,0.064,0.108
+Cicatrix,22,0.706,0.0,0.0,0.0
+Pleural Effusion,17,0.906,0.176,0.6,0.273
+Atherosclerosis,16,0.893,0.375,0.333,0.353
+Airspace Disease,14,0.723,0.071,0.125,0.091
+ORTALAMA (macro),26,0.789,0.257,0.234,0.207
