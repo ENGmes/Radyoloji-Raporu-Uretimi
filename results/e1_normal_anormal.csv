@@ -1,0 +1,5 @@
+grup,model,BLEU_4,ROUGE_L,CIDEr
+normal (n=307),B1b şablon,0.1727,0.4171,0.5085
+normal (n=307),E1,0.2246,0.423,0.5323
+anormal (n=283),B1b şablon,0.1199,0.3451,0.1718
+anormal (n=283),E1,0.127,0.3335,0.206

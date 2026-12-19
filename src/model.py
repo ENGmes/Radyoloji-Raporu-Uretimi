@@ -108,7 +108,10 @@ class ReportGenerator(nn.Module):
 
     # ---------- üretim ----------
     @torch.no_grad()
-    def generate(self, grid, hints=None, max_new_tokens=128, num_beams=1, repetition_penalty=1.0):
+    def generate(self, grid, hints=None, max_new_tokens=128, num_beams=1, repetition_penalty=1.0,
+                 **gen_kwargs):
+        """gen_kwargs: Hugging Face generate'e aynen iletilir (ör. no_repeat_ngram_size=3:
+        aynı 3 kelimelik dizi bir raporda ikinci kez yazılamaz -> tekrar döngüsünü kırar)."""
         vis = self.encode_images(grid)
         B, _, H = vis.shape
         prefixes = [torch.cat([vis[i], self._embed(self._ids(self.prompt_text(hints[i] if hints else None)))])
@@ -123,5 +126,6 @@ class ReportGenerator(nn.Module):
         out = self.llm.generate(inputs_embeds=E, attention_mask=M, max_new_tokens=max_new_tokens,
                                 do_sample=False, num_beams=num_beams, use_cache=True,
                                 repetition_penalty=repetition_penalty,
-                                eos_token_id=self.tok.eos_token_id, pad_token_id=self.tok.pad_token_id)
+                                eos_token_id=self.tok.eos_token_id, pad_token_id=self.tok.pad_token_id,
+                                **gen_kwargs)
         return [t.strip() for t in self.tok.batch_decode(out, skip_special_tokens=True)]
